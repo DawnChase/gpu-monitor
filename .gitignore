@@ -1,0 +1,22 @@
+# Local connections and telemetry
+/config.json
+/history.jsonl
+/.config.json.*
+/.history.jsonl.*
+*.log
+.env*
+.ssh/
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Python & editors
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.vscode/
+.idea/
+
+.ruff_cache/

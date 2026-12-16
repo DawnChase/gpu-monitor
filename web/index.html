@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GPU 监控</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/common.js"></script>
+    <script defer src="/dashboard.js"></script>
+  </head>
+  <body class="dashboard">
+    <header>
+      <h1 class="brand"><img src="/icon.svg" alt="" />GPU 监控</h1>
+      <span class="live"><i id="beat"></i><span id="lastupd">正在连接…</span></span>
+      <button id="refresh" data-icon="refresh" title="立即重新读取所有服务器">刷新</button>
+      <a class="button" href="/setup" data-icon="settings">管理服务器</a>
+    </header>
+    <section class="kpis" id="kpis" aria-label="集群概览"></section>
+    <div class="toolbar">
+      <h2>服务器</h2>
+      <span class="hint" id="sampling"></span>
+      <label class="filter"><input type="checkbox" id="onlyFree" />仅看空闲显卡</label>
+    </div>
+    <main id="main"></main>
+    <footer>
+      点击显卡查看最近 6 小时的历史曲线与进程信息。显存占用低于 1 GB 且利用率低于 5% 时标记为空闲。
+    </footer>
+    <dialog id="dlg">
+      <div class="dhead">
+        <div>
+          <div class="dtitle" id="dtitle"></div>
+          <div class="dsub" id="dsub"></div>
+        </div>
+        <div class="ranges" id="ranges">
+          <button data-r="900">15 分钟</button><button data-r="3600">1 小时</button
+          ><button data-r="21600">6 小时</button>
+        </div>
+        <button id="dclose" aria-label="关闭" data-icon="close"></button>
+      </div>
+      <div class="dbody">
+        <div class="stats" id="dstats"></div>
+        <div class="legend">
+          <span><i style="background: var(--util)"></i>利用率 %</span
+          ><span><i style="background: var(--mem)"></i>显存占用 %</span>
+        </div>
+        <div class="chartwrap">
+          <canvas id="hchart"></canvas>
+          <div id="tip"></div>
+        </div>
+        <div id="dprocs"></div>
+      </div>
+    </dialog>
+  </body>
+</html>

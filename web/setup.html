@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>服务器设置 · GPU 监控</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/common.js"></script>
+    <script defer src="/setup.js"></script>
+  </head>
+  <body class="setup">
+    <header>
+      <div class="brand"><img src="/icon.svg" alt="" />GPU 监控</div>
+      <a id="back" class="button" href="/" data-icon="back" hidden>返回监控</a>
+      <span id="local" class="hint" data-icon="lock">仅限本机访问</span>
+    </header>
+    <main class="wizard">
+      <div class="welcome">
+        <div>
+          <h1 id="title">连接 GPU 服务器</h1>
+          <p id="intro">通过 SSH 读取远程 GPU 状态，无需在服务器上安装额外程序。</p>
+        </div>
+        <svg class="rack" viewBox="0 0 158 90" fill="none" aria-hidden="true">
+          <defs>
+            <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="4" r=".9" fill="currentColor" opacity=".23" />
+            </pattern>
+            <g id="unit" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+              <path d="M35 29 57 15H129L107 29Z" fill="var(--tint)" />
+              <path d="M107 29 129 15V31L107 45Z" fill="currentColor" fill-opacity=".25" />
+              <rect x="35" y="29" width="72" height="16" rx="2" fill="var(--card)" />
+              <path d="M45 35v4m5-4v4m5-4v4m5-4v4" stroke-linecap="round" />
+              <circle cx="97" cy="37" r="1.5" fill="currentColor" />
+            </g>
+          </defs>
+          <rect width="158" height="90" fill="url(#dots)" />
+          <use href="#unit" y="36" />
+          <use href="#unit" y="18" />
+          <use href="#unit" />
+        </svg>
+      </div>
+      <section class="panel" id="editor" inert>
+        <div class="tabs" role="group" aria-label="添加方式">
+          <button id="manualTab" aria-pressed="true" data-icon="terminal">手动输入</button>
+          <button id="aliasTab" aria-pressed="false" data-icon="folder">读取 SSH 配置</button>
+        </div>
+        <div class="inputs">
+          <div id="manual">
+            <div class="field-label">
+              <label for="commands">SSH 命令或别名</label><span>每行一台服务器</span>
+            </div>
+            <textarea
+              id="commands"
+              rows="3"
+              autocomplete="off"
+              spellcheck="false"
+              autocapitalize="off"
+              placeholder="ssh -p 2222 user@gpu.example.com&#10;ssh gpu-lab"
+            ></textarea>
+            <p class="hint">
+              支持 <code>-p</code> 端口、<code>-l</code> 用户名、<code>-i</code>
+              密钥路径。请勿输入密码或私钥内容。
+            </p>
+          </div>
+          <div id="imports" hidden>
+            <div class="field-label">
+              <strong>~/.ssh/config</strong>
+              <button class="text-btn" data-icon="refresh" id="reload">重新读取</button>
+            </div>
+            <div class="search" data-icon="search">
+              <input
+                id="query"
+                type="search"
+                placeholder="搜索主机别名"
+                aria-label="搜索主机别名"
+                autocomplete="off"
+              />
+            </div>
+            <div id="aliases"></div>
+            <p class="hint">只列出明确的 Host 别名，连接时由本机 OpenSSH 应用完整配置。</p>
+          </div>
+          <div class="actions">
+            <span id="message" class="err" role="alert"></span>
+            <button id="add" data-icon="plus" disabled>加入列表</button>
+          </div>
+        </div>
+        <div id="list" hidden>
+          <div class="list-title">监控列表 <span id="count"></span></div>
+          <div id="rows"></div>
+        </div>
+        <div class="save-row">
+          <span class="hint" data-icon="lock">配置仅保存在本机</span>
+          <button id="save" class="primary" disabled>
+            <span id="saveText">开始监控</span><span data-icon="next"></span>
+          </button>
+        </div>
+      </section>
+      <details>
+        <summary>第一次使用 SSH？</summary>
+        <p>
+          先在本机终端运行相同的 SSH 命令，核对主机指纹。请确保密钥或 ssh-agent
+          可以免交互登录，并在远端运行 <code>nvidia-smi</code> 检查驱动。
+        </p>
+        <p>
+          密钥文件请放在 <code>~/.ssh/</code> 下。跳板机或其他选项可以写入
+          <code>~/.ssh/config</code>，然后选择对应别名。
+        </p>
+      </details>
+    </main>
+    <template id="row">
+      <div class="host-row">
+        <span class="machine" data-icon="server"></span>
+        <div class="identity"><strong></strong><code></code><small aria-live="polite"></small></div>
+        <button class="test" data-icon="activity">测试连接</button>
+        <button class="remove" data-icon="trash" title="移除"></button>
+      </div>
+    </template>
+  </body>
+</html>
